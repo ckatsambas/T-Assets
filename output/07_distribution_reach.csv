@@ -1,0 +1,18 @@
+country,n_products,region,issuers
+FR,3,EU/EEA,Franklin Templeton; BNP Paribas Asset Management; BlackRock
+DE,2,EU/EEA,Franklin Templeton; BlackRock
+ES,2,EU/EEA,Franklin Templeton; BlackRock
+LU,2,EU/EEA,Amundi; BlackRock
+NL,2,EU/EEA,Franklin Templeton; BlackRock
+AT,1,EU/EEA,Franklin Templeton
+BM,1,non-EU,BlackRock
+CH,1,non-EU,Franklin Templeton
+EE,1,EU/EEA,BlackRock
+GB,1,non-EU,BlackRock
+IE,1,EU/EEA,BlackRock
+IT,1,EU/EEA,Franklin Templeton
+LI,1,EU/EEA,Franklin Templeton
+LT,1,EU/EEA,BlackRock
+MT,1,EU/EEA,BlackRock
+SE,1,EU/EEA,BlackRock
+SG,1,non-EU,BlackRock

@@ -1,0 +1,19 @@
+platform,n_products,n_funds,n_bonds,tokenized_or_issued_eur_m,clients
+Cashlink,4,0,4,350.0,"KfW,NRW.BANK"
+Spiko,4,4,0,532.9,Spiko
+D7 DLT (Clearstream),3,0,3,2777.5,"European Investment Bank,Grand Duchy of Luxembourg,European Stability Mechanism"
+SG-FORGE,3,0,3,210.0,"European Investment Bank,Societe Generale"
+Archax,2,2,0,,abrdn
+Benji (Franklin Templeton),2,2,0,,Franklin Templeton
+GS DAP (Goldman Sachs),2,0,2,200.0,European Investment Bank
+HSBC Orion,2,0,2,159.8,European Investment Bank
+Sygnum,2,2,0,78.3,Fidelity International
+Allfunds Blockchain,1,1,0,,BNP Paribas Asset Management
+CACEIS,1,1,0,,Amundi
+CDP (DLT registry manager),1,0,1,25.0,Cassa Depositi e Prestiti
+Kinexys (J.P. Morgan),1,1,0,,BlackRock
+Licuido,1,1,0,,Aviva Investors
+Neobonds (BNP Paribas),1,0,1,30.0,Republic of Slovenia
+SIX Digital Exchange,1,0,1,151.2,KfW
+SWIAT,1,0,1,300.0,Siemens
+so|bond (Credit Agricole CIB / SEB),1,0,1,89.2,European Investment Bank

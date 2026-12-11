@@ -1,0 +1,23 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Unit tests (standard library only)
+        run: python -m unittest discover -s tests -v
+      - name: Rebuild database, query outputs and website
+        run: |
+          pip install markdown
+          python scripts/build_site.py
+      - name: Fail if committed outputs are stale
+        run: git diff --exit-code -- output sql docs/memo.html docs/regulation.html

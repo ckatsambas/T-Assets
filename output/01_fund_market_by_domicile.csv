@@ -1,0 +1,5 @@
+domicile,region,n_products,pct_all_funds,pct_eu_funds,issuers
+LU,EU/EEA,7,43.8,46.7,"Franklin Templeton,Generali Asset Management,Amundi,BNP Paribas Asset Management,abrdn"
+FR,EU/EEA,4,25.0,26.7,Spiko
+IE,EU/EEA,4,25.0,26.7,"Fidelity International,BlackRock,Aviva Investors"
+KY,non-EU,1,6.3,6.7,Fidelity International

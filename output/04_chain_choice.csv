@@ -1,0 +1,26 @@
+product_family,dlt_type,network,n_products,issuers
+FUND,PUBLIC_PERMISSIONLESS,Ethereum,5,"Amundi,Spiko,Fidelity International,BlackRock"
+FUND,not disclosed,not disclosed,4,"Franklin Templeton,Generali Asset Management,Spiko,abrdn"
+FUND,PUBLIC_PERMISSIONLESS,Stellar,3,"Franklin Templeton,Spiko"
+FUND,PUBLIC_PERMISSIONLESS,XRP Ledger,3,"abrdn,Aviva Investors"
+FUND,PRIVATE,Allfunds Blockchain,1,BNP Paribas Asset Management
+FUND,PUBLIC_PERMISSIONLESS,Arbitrum,1,Spiko
+FUND,PUBLIC_PERMISSIONLESS,Base,1,Spiko
+FUND,PUBLIC_PERMISSIONLESS,Etherlink,1,Spiko
+FUND,PUBLIC_PERMISSIONLESS,Polygon,1,Spiko
+FUND,PUBLIC_PERMISSIONLESS,Starknet,1,Spiko
+FUND,PUBLIC_PERMISSIONLESS,ZKsync Era,1,Fidelity International
+FUND,PUBLIC_PERMISSIONLESS,not disclosed,1,Spiko
+BOND,PUBLIC_PERMISSIONLESS,Polygon,6,"Siemens,KfW,Cassa Depositi e Prestiti,NRW.BANK"
+BOND,PRIVATE,D7 DLT,3,"European Investment Bank,Grand Duchy of Luxembourg,European Stability Mechanism"
+BOND,PUBLIC_PERMISSIONLESS,Ethereum,3,"European Investment Bank,Societe Generale"
+BOND,PRIVATE,Banque de France DL3S,2,European Investment Bank
+BOND,PRIVATE,GS DAP,2,European Investment Bank
+BOND,PRIVATE,HSBC Orion,2,European Investment Bank
+BOND,not disclosed,not disclosed,2,"Grand Duchy of Luxembourg,Berlin Hyp"
+BOND,PRIVATE,Canton,1,Republic of Slovenia
+BOND,PRIVATE,SDX,1,KfW
+BOND,PUBLIC_PERMISSIONLESS,SWIAT,1,KfW
+BOND,PRIVATE,SWIAT,1,Siemens
+BOND,PUBLIC_PERMISSIONLESS,not disclosed,1,DZ BANK
+BOND,not disclosed,so|bond,1,European Investment Bank

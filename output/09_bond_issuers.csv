@@ -1,0 +1,6 @@
+issuer_type,n_bonds,n_issuers,total_eur_m,largest_eur_m,avg_eur_m
+SOVEREIGN,3,2,1780.0,1700.0,593.3
+SUPRANATIONAL,8,2,1626.4,1000.0,203.3
+AGENCY,6,3,526.2,151.2,87.7
+CORPORATE,2,1,360.0,300.0,180.0
+BANK,4,3,210.0,100.0,70.0

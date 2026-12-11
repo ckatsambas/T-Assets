@@ -1,0 +1,11 @@
+launch_year,product_family,n_launches,cumulative_launches,bond_issued_eur_m
+2019,BOND,1,1,100.0
+2021,BOND,1,2,100.0
+2022,BOND,1,3,100.0
+2023,BOND,4,7,218.9
+2024,BOND,8,15,805.0
+2024,FUND,4,4,
+2025,BOND,3,18,301.2
+2025,FUND,3,7,
+2026,BOND,5,23,2877.5
+2026,FUND,7,14,

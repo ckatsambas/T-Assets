@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EU Tokenized Funds: Market Database and Luxembourg Launch Strategy | Christos Katsampas</title>
+<meta name="description" content="An open SQL database of 39 EU tokenized funds and digital bonds, and a launch strategy for a mid-sized Luxembourg fund manager.">
+<meta name="theme-color" content="#F5F2F2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#market">Skip to content</a>
+
+<nav class="rail" aria-label="Sections">
+  <a class="rail__mark" href="#top">T-Assets</a>
+  <ol class="rail__list">
+    <li><a href="#top" data-label="The question">00</a></li>
+    <li><a href="#market" data-label="Market">01</a></li>
+    <li><a href="#competitors" data-label="Competitors">02</a></li>
+    <li><a href="#whitespace" data-label="White space">03</a></li>
+    <li><a href="#bonds" data-label="Digital bonds">04</a></li>
+    <li><a href="#rules" data-label="Rules">05</a></li>
+    <li><a href="#client" data-label="The client">06</a></li>
+    <li><a href="#options" data-label="Entry options">07</a></li>
+    <li><a href="#roadmap" data-label="Roadmap">08</a></li>
+    <li><a href="#database" data-label="Database">09</a></li>
+  </ol>
+  <div class="rail__progress" aria-hidden="true"><i></i></div>
+</nav>
+
+<main id="main">
+
+<header class="sheet sheet--ink hero" id="top">
+  <div class="hero__meta">
+    <span>EU tokenized funds: market database and launch strategy</span>
+    <span class="muted">Christos Katsampas, December 2026</span>
+  </div>
+  <div class="hero__body">
+    <h1 class="hero__q" aria-label="How should a mid-sized Luxembourg ManCo launch its first tokenized fund, and when?">
+      <span class="line"><span style="--d:0ms">How should a mid-sized</span></span>
+      <span class="line"><span style="--d:90ms">Luxembourg ManCo launch</span></span>
+      <span class="line"><span style="--d:180ms">its first tokenized fund,</span></span>
+      <span class="line"><span style="--d:270ms">and when?</span></span>
+    </h1>
+    <aside class="hero__ledger reveal" style="--d:520ms" aria-label="The data in brief">
+      <p class="hero__ledger-title">What the answer rests on</p>
+      <dl class="ledger">
+        <div><dt>Issuances sourced</dt><dd data-k="n_total">—</dd></div>
+        <div><dt>Tokenized funds</dt><dd data-k="n_funds">—</dd></div>
+        <div><dt>Digital bonds</dt><dd data-k="n_bonds">—</dd></div>
+        <div><dt>Rows with a source link</dt><dd>100%</dd></div>
+        <div><dt>SQL queries</dt><dd data-k="n_queries">—</dd></div>
+      </dl>
+    </aside>
+  </div>
+  <div class="hero__answer reveal" style="--d:680ms">
+    <p class="hero__answer-label">The answer</p>
+    <p class="hero__answer-text">Add a tokenized share class to the existing euro money market fund, run through a Luxembourg control agent. Start with professional investors, decide in Q1 2027 and go live in Q3 2027. Keep a tokenized bond-fund class for phase 3.</p>
+    <div class="hero__cta">
+      <a class="btn" href="memo.html">Read the strategy memo</a>
+      <a class="btn btn--quiet" href="https://github.com/ckatsambas/T-Assets">See the code and SQL</a>
+    </div>
+  </div>
+</header>
+
+<section class="sheet" id="market" aria-labelledby="h-market">
+  <div class="sheet__head">
+    <div class="sheet__title"><p class="kicker">Market</p><h2 id="h-market" class="reveal">Small, growing, and anchored in Luxembourg.</h2></div>
+    <p class="sheet__lede reveal">Tokenized money market funds hold about EUR 7bn worldwide, and only about EUR 725m of that sits in EU-domiciled funds (<a href="https://en.paperjam.lu/article/tokenised-funds-luxembourg-moves-from-pilot-to-practice">Paperjam</a>). Most published sizes describe the whole underlying fund, so the database counts products, not money.</p>
+  </div>
+  <div class="sheet__body market">
+    <div class="market__figs" id="figures"></div>
+    <figure class="panel chart market__years reveal" id="chart-years">
+      <figcaption><h3>Launches per year</h3><span class="muted">Query 02, dated launches to 11 Dec 2026</span></figcaption>
+      <div class="chart__body"></div>
+      <div class="legend"><span><i class="sw sw--fund"></i>Tokenized funds</span><span><i class="sw sw--bond"></i>Digital bonds</span></div>
+    </figure>
+    <div class="panel market__side reveal">
+      <figure class="chart" id="chart-domicile">
+        <figcaption><h3>Where the funds are domiciled</h3><span class="muted">Query 01</span></figcaption>
+        <div class="chart__body chart__body--fit"></div>
+        <p class="src">FILQ (Fidelity) is Cayman-domiciled: kept as a benchmark, left out of EU shares.</p>
+      </figure>
+      <figure class="chart">
+        <figcaption><h3>How they are structured</h3><span class="muted">Query 03</span></figcaption>
+        <div class="split-bar" id="split-structure" aria-label="Fund structures"></div>
+        <div class="legend legend--stack" id="legend-structure"></div>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="sheet sheet--sheet" id="competitors" aria-labelledby="h-comp">
+  <div class="sheet__head">
+    <div class="sheet__title"><p class="kicker">Competitors</p><h2 id="h-comp" class="reveal">Platform builders, adopters and specialists.</h2></div>
+    <p class="sheet__lede reveal">Incumbents add a tokenized share class to a fund they already run. Native funds come from Franklin Templeton and the fintech Spiko. The incumbents are the model for a mid-sized manager.</p>
+  </div>
+  <div class="sheet__body comp-layout">
+    <ol class="archetypes reveal">
+      <li><h3>Platform builders</h3><p>Franklin Templeton (Benji), BlackRock through J.P. Morgan's Kinexys. Own stack, many funds. Not a race to join.</p></li>
+      <li class="is-key"><h3>Share-class adopters</h3><p>Amundi, BNP Paribas AM, Generali, Aviva. A tokenized class on an existing fund, restricted access first. The closest model.</p></li>
+      <li><h3>Fintech specialists</h3><p>Spiko, with Amundi on SAFO. Native funds across several chains. A possible partner rather than a rival.</p></li>
+      <li><h3>Third-party wrappers</h3><p>Archax for abrdn, Sygnum for Fidelity. They tokenize someone else's units, so demand can arrive without the manager.</p></li>
+    </ol>
+    <div class="panel comp reveal" id="comp" role="table" aria-label="Competitor map"></div>
+  </div>
+</section>
+
+<section class="sheet" id="whitespace" aria-labelledby="h-ws">
+  <div class="sheet__head">
+    <div class="sheet__title"><p class="kicker">White space</p><h2 id="h-ws" class="reveal">Every EU tokenized fund is a cash product.</h2></div>
+    <p class="sheet__lede reveal">Crossing product types with investor segments shows the gap. Money market funds are crowded. Bond, equity, private-market and ELTIF funds have no tokenized offer. The opening is real, but demand is unproven, so it belongs in phase 3.</p>
+  </div>
+  <div class="sheet__body ws-layout">
+    <div class="ws-key reveal">
+      <div class="ws-key__stat"><b id="ws-mmf">—</b><span>of the fund rows are money market or cash funds</span></div>
+      <div class="ws-key__stat"><b id="ws-zero">0</b><span>tokenized bond, equity, private-market or ELTIF funds in the EU</span></div>
+      <ul class="ws-legend">
+        <li><i class="cell-sw crowded"></i>Crowded: three or more products</li>
+        <li><i class="cell-sw thin"></i>Thin: one or two</li>
+        <li><i class="cell-sw open"></i>Open: none yet</li>
+      </ul>
+      <p class="src">Query 06. EU/EEA-domiciled funds. Funds open to both retail and professional investors count in both columns.</p>
+    </div>
+    <div class="panel ws reveal" id="ws" role="table" aria-label="White space matrix"></div>
+  </div>
+</section>
+
+<section class="sheet sheet--ink" id="bonds" aria-labelledby="h-bonds">
+  <div class="sheet__head">
+    <div class="sheet__title"><p class="kicker">Digital bonds</p><h2 id="h-bonds" class="reveal">The plumbing reached benchmark size in 2026.</h2></div>
+    <p class="sheet__lede reveal">Bonds are not funds, but they build the rails a tokenized fund needs: DLT securities in a central securities depository, ECB collateral eligibility, and settlement in central bank money. Much of it runs in Luxembourg.</p>
+  </div>
+  <div class="sheet__body bonds-layout">
+    <figure class="chart bonds__chart reveal" id="chart-bonds">
+      <figcaption><h3>Every digital bond in the database, by date and size</h3><span class="muted">Hover or tab through the points. Log scale, EUR m at ECB rates of 7 Dec 2026</span></figcaption>
+      <div class="chart__body"></div>
+      <div class="legend" id="legend-bonds"></div>
+    </figure>
+    <div class="bonds__facts" id="bond-facts"></div>
+  </div>
+</section>
+
+<section class="sheet" id="rules" aria-labelledby="h-rules">
+  <div class="sheet__head">
+    <div class="sheet__title"><p class="kicker">Rules</p><h2 id="h-rules" class="reveal">A tokenized unit is still a fund unit.</h2></div>
+    <p class="sheet__lede reveal">Fund law and MiFID II govern the product. Luxembourg's Blockchain Laws govern the register. MiCA does not cover the units; it matters only if e-money tokens settle subscriptions. <a href="regulation.html">Read the full one-pager</a>.</p>
+  </div>
+  <div class="sheet__body">
+    <div class="panel strata" role="table" aria-label="Regulatory layers">
+      <div class="stratum stratum--head" role="row"><span role="columnheader">Layer</span><span role="columnheader">Rule</span><span role="columnheader">Status, Dec 2026</span><span role="columnheader">What it means for the launch</span></div>
+      <div class="stratum reveal" role="row"><span class="tag" role="cell">Product</span><h3 role="cell">UCITS, AIFMD, MMF Regulation</h3><p class="status" role="cell">In force, unchanged</p><p role="cell">Same investment and liquidity rules. Tokenized MMFs fall within the MMF Regulation (<a href="https://www.ecb.europa.eu/press/financial-stability-publications/macroprudential-bulletin/html/ecb.mpbu202604_04.el.html">ECB</a>).</p></div>
+      <div class="stratum is-key reveal" role="row"><span class="tag" role="cell">Register</span><h3 role="cell">Blockchain Laws I–IV and the CSSF FAQ</h3><p class="status" role="cell">FAQ published 2 Oct 2026</p><p role="cell">Funds may issue units natively on DLT. Control agents Investre (2025) and Clearstream (Oct 2026) keep the DLT issuance account (<a href="https://www.cssf.lu/wp-content/uploads/FAQ-fund-tokenisation.pdf">CSSF</a>).</p></div>
+      <div class="stratum reveal" role="row"><span class="tag" role="cell">Cash leg</span><h3 role="cell">MiCA e-money tokens</h3><p class="status" role="cell">Accepted for UCITS subscriptions</p><p role="cell">Optional in phase 2. MiCA applies to the token issuer, not to the fund (<a href="https://apexgroup.com/insights/what-does-it-take-to-launch-a-digital-fund-in-luxembourg/">Apex</a>).</p></div>
+      <div class="stratum reveal" role="row"><span class="tag" role="cell">Settlement</span><h3 role="cell">Eurosystem Pontes</h3><p class="status" role="cell">Live since Sept 2026</p><p role="cell">Delivery against central bank money for DLT securities. First deal: the ESM's EUR 1bn note (<a href="https://www.bundesbank.de/en/press/press-releases/esm-is-first-european-supranational-issuer-to-settle-dlt-based-bond-issuance-on-eurosystem-s-pontes-platform-with-bundesbank-and-clearstream-1013002">Bundesbank</a>).</p></div>
+      <div class="stratum is-key reveal" role="row"><span class="tag" role="cell">Brussels</span><h3 role="cell">DLT Pilot reform, inside the Market Integration package</h3><p class="status" role="cell">Committee vote 7 Dec 2026, negotiations next</p><p role="cell">Parliament's text raises the cap to EUR 300bn (<a href="https://www.ledgerinsights.com/meps-triple-dlt-pilot-cap-to-e300bn-put-most-crypto-exchanges-under-esma/">Ledger Insights</a>). Needed for secondary trading in phase 3, not for issuing a share class.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sheet sheet--sheet" id="client" aria-labelledby="h-client">
+  <div class="sheet__head">
+    <div class="sheet__title"><p class="kicker">The client, fictional</p><h2 id="h-client" class="reveal">A EUR 12bn Luxembourg ManCo with no tokenized product.</h2></div>
+    <p class="sheet__lede reveal">AUM is a design choice, not a fact to look up. It fixes what the client can afford: one innovation project, but not its own blockchain platform like Benji, GS DAP or Kinexys.</p>
+  </div>
+  <div class="sheet__body client-layout">
+    <figure class="panel chart client__scale reveal" id="client-scale">
+      <figcaption><h3>Why EUR 12bn</h3><span class="muted">How the best route changes with the manager's size</span></figcaption>
+      <div class="chart__body"></div>
+    </figure>
+    <div class="panel client__mix reveal">
+      <div class="client__mix-head"><h3>Assumed product range</h3><span class="muted">Illustrative, not data</span></div>
+      <div class="client__bar" id="client-bar"></div>
+      <div id="client-rows" role="list" aria-label="Assumed AUM by product line"></div>
+    </div>
+  </div>
+</section>
+
+<section class="sheet" id="options" aria-labelledby="h-opts">
+  <div class="sheet__head">
+    <div class="sheet__title"><p class="kicker">Entry options</p><h2 id="h-opts" class="reveal">Four routes, six criteria. Set your own weights.</h2></div>
+    <p class="sheet__lede reveal">Each score from 1 to 5 is backed by a data point and computed in SQL (query 13). Share out 100 points across the criteria: drag the dividers, use the steppers or type an exact value. Lock a criterion to keep it fixed while the others rebalance.</p>
+  </div>
+  <div class="sheet__body opts-layout">
+    <div class="panel alloc reveal" id="alloc">
+      <div class="alloc__top">
+        <h3>Weight budget</h3>
+        <p class="alloc__total" id="alloc-total" aria-live="polite"></p>
+      </div>
+      <div class="dist" id="dist" aria-label="Weight distribution. Drag a divider to move points between two neighbouring criteria."></div>
+      <div class="alloc__rows" id="alloc-rows"></div>
+      <div class="presets" role="group" aria-label="Weight presets">
+        <span class="muted">Presets</span>
+        <button type="button" data-preset="base" aria-pressed="true">Base case</button>
+        <button type="button" data-preset="equal" aria-pressed="false">Equal</button>
+        <button type="button" data-preset="speed" aria-pressed="false">Speed and cost first</button>
+        <button type="button" data-preset="diff" aria-pressed="false">Differentiation first</button>
+      </div>
+    </div>
+    <div class="results reveal">
+      <div class="results__head"><h3>Ranking</h3><span class="muted">Bar segments show what each criterion adds to the score</span></div>
+      <ol class="results__list" id="opts" aria-live="polite"></ol>
+      <div class="flip" id="flip" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section class="sheet sheet--sheet" id="roadmap" aria-labelledby="h-road">
+  <div class="sheet__head">
+    <div class="sheet__title"><p class="kicker">Roadmap</p><h2 id="h-road" class="reveal">Start cheap. Learn. Then differentiate.</h2></div>
+    <p class="sheet__lede reveal">Four phases from 2027 to 2029, built for the EUR 12bn client. Each phase ends with a go/no-go gate, so money is only spent once the previous step has proved itself.</p>
+  </div>
+  <div class="sheet__body">
+    <div class="road" id="road">
+      <div class="road__line" aria-hidden="true"><i></i></div>
+      <article class="phase reveal" style="--d:0ms"><p class="phase__when">Q1 2027</p><h3>Prepare</h3><p>Shortlist control agents: Clearstream, Investre, State Street. Choose the ledger. Speak to the CSSF early. Line up seed investors.</p><dl class="phase__facts"><div><dt>Who can invest</dt><dd>No investors yet</dd></div><div><dt>Cash leg</dt><dd>Not needed yet</dd></div><div><dt>Output</dt><dd>Shortlist of providers</dd></div></dl><div class="gate"><p class="gate__name">Go or no-go</p><p>The board approves the quotes; two anchor investors are interested, intra-group if needed.</p></div></article>
+      <article class="phase is-key reveal" style="--d:120ms"><p class="phase__when">Q2–Q3 2027</p><h3>Launch</h3><p>A tokenized class of the EUR money market fund. Professional and intra-group investors only, settled in ordinary euros.</p><dl class="phase__facts"><div><dt>Who can invest</dt><dd>Professional and intra-group</dd></div><div><dt>Cash leg</dt><dd>Ordinary euros</dd></div><div><dt>Output</dt><dd>EUR money market class</dd></div></dl><div class="gate"><p class="gate__name">Gate 1</p><p>Two quarters with the same NAV and reconciliation quality as the traditional class.</p></div></article>
+      <article class="phase reveal" style="--d:240ms"><p class="phase__when">2028</p><h3>Extend</h3><p>Open the class to distributors. Accept MiCA e-money tokens for subscriptions. Add tokenized-collateral use cases.</p><dl class="phase__facts"><div><dt>Who can invest</dt><dd>Adds distributors</dd></div><div><dt>Cash leg</dt><dd>Euros or e-money tokens</dd></div><div><dt>Output</dt><dd>Same class, wider reach</dd></div></dl><div class="gate"><p class="gate__name">Gate 2</p><p>Board targets for external holders and tokenized AUM, suggested at 10 or more holders and EUR 100m.</p></div></article>
+      <article class="phase reveal" style="--d:360ms"><p class="phase__when">2028–2029</p><h3>Differentiate</h3><p>A tokenized class of a short-duration bond fund, the white space in section 3. Review an ELTIF class.</p><dl class="phase__facts"><div><dt>Who can invest</dt><dd>Professional first</dd></div><div><dt>Cash leg</dt><dd>Central bank money via Pontes, if needed</dd></div><div><dt>Output</dt><dd>Short-duration bond fund class</dd></div></dl><div class="gate"><p class="gate__name">Gate 3</p><p>The DLT Pilot reform is adopted and a distributor or platform asks for the product.</p></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="sheet" id="database" aria-labelledby="h-db">
+  <div class="sheet__head">
+    <div class="sheet__title"><p class="kicker">The database</p><h2 id="h-db" class="reveal">Every row, every source.</h2></div>
+    <p class="sheet__lede reveal">Fields a source did not state stay empty, never guessed. <span class="v-primary">Primary</span> means an issuer, regulator or infrastructure release. <span class="v-press">Press</span> means media or a data aggregator.</p>
+  </div>
+  <div class="sheet__body db-layout">
+    <div class="db__bar">
+      <div class="tabs" role="tablist" aria-label="Filter by product">
+        <button role="tab" aria-selected="true" data-f="ALL">All</button>
+        <button role="tab" aria-selected="false" data-f="FUND">Funds</button>
+        <button role="tab" aria-selected="false" data-f="BOND">Digital bonds</button>
+      </div>
+      <label class="search"><span class="sr">Search the database</span><input id="q" type="search" placeholder="Search issuer, ledger or country" autocomplete="off"></label>
+      <span class="db__count" id="count" aria-live="polite"></span>
+    </div>
+    <div class="panel tablewrap">
+      <table class="db" id="db">
+        <caption class="sr">Tokenized funds and digital bonds</caption>
+        <thead><tr>
+          <th data-s="instrument"><button type="button">Instrument</button></th>
+          <th data-s="launch_date" aria-sort="descending"><button type="button">Launch</button></th>
+          <th data-s="domicile"><button type="button">Domicile</button></th>
+          <th data-s="structure"><button type="button">Structure</button></th>
+          <th data-s="networks"><button type="button">Ledger</button></th>
+          <th data-s="size_eur_m" class="r"><button type="button">Size, EUR m</button></th>
+          <th data-s="verified"><button type="button">Source</button></th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="sheet sheet--ink sheet--short" id="method" aria-labelledby="h-method">
+  <div class="sheet__body method-layout">
+    <div>
+      <h2 id="h-method">Built to be checked.</h2>
+      <p class="sheet__lede">One Python file using only the standard library checks, loads and analyses the data in a normalised SQLite database. Thirteen SQL queries feed this page, so every number here is calculated, not typed. <span id="dq"></span></p>
+    </div>
+    <ul class="links">
+      <li><a href="memo.html">Strategy memo</a></li>
+      <li><a href="regulation.html">Regulatory one-pager</a></li>
+      <li><a href="https://github.com/ckatsambas/T-Assets/tree/main/sql/queries">The 13 SQL queries</a></li>
+      <li><a href="https://github.com/ckatsambas/T-Assets/blob/main/data/issuances.csv">Dataset as CSV</a></li>
+      <li><a href="https://github.com/ckatsambas/T-Assets/blob/main/pipeline/tokenized_funds_pipeline.py">Pipeline code</a></li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <span>Christos Katsampas, Athens. <a href="https://ckatsambas.github.io/">ckatsambas.github.io</a></span>
+  <span>Not investment or legal advice. The client is fictional.</span>
+</footer>
+
+<div class="tip" id="tip" role="tooltip"></div>
+<script src="assets/site_data.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
